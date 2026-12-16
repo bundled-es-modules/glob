@@ -15,10 +15,10 @@
   "scripts": {
     "prepare": "patch-package",
     "build": "node build.js",
-    "test": "run-p test:*",
-    "test:browser": "wds --open --node-resolve --app-index=tests/index.html",
+    "test": "run-s test:*",
     "test:node": "node tests/node.js",
-    "test:node:custom": "node tests/node-custom.js"
+    "test:node-custom": "node tests/node-custom.js",
+    "test:browser": "wds --open --node-resolve --app-index=tests/index.html"
   },
   "keywords": [],
   "files": [
