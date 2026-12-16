@@ -1,9 +1,8 @@
 diff --git a/node_modules/path-scurry/dist/esm/index.js b/node_modules/path-scurry/dist/esm/index.js
-index 42be74c..e60e22f 100644
+index fb363b0..fc50ec2 100644
 --- a/node_modules/path-scurry/dist/esm/index.js
 +++ b/node_modules/path-scurry/dist/esm/index.js
-@@ -1,37 +1,10 @@
- import { LRUCache } from 'lru-cache';
+@@ -1,35 +1,8 @@
  import { posix, win32 } from 'node:path';
  import { fileURLToPath } from 'node:url';
 -import { lstatSync, readdir as readdirCB, readdirSync, readlinkSync, realpathSync as rps, } from 'fs';
@@ -12,7 +11,6 @@ index 42be74c..e60e22f 100644
 -// TODO: test perf of fs/promises realpath vs realpathCB,
 -// since the promises one uses realpath.native
 -import { lstat, readdir, readlink, realpath } from 'node:fs/promises';
- import { Minipass } from 'minipass';
 -const defaultFS = {
 -    lstatSync,
 -    readdir: readdirCB,
@@ -27,19 +25,19 @@ index 42be74c..e60e22f 100644
 -    },
 -};
 -// if they just gave us require('fs') then use our default
--const fsFromOption = (fsOption) => !fsOption || fsOption === defaultFS || fsOption === actualFS ?
--    defaultFS
+-const fsFromOption = (fsOption) => !fsOption || fsOption === defaultFS || fsOption === actualFS
+-    ? defaultFS
 -    : {
 -        ...defaultFS,
 -        ...fsOption,
 -        promises: {
 -            ...defaultFS.promises,
--            ...(fsOption.promises || {}),
+-            ...fsOption.promises,
 -        },
 -    };
 +
 +// In this patch, we assume fs is always passed, as we assume we are not in Node env, therefore no built-in fs module.
 +const fsFromOption = (fsOption) => fsOption;
- // turn something like //?/c:/ into c:\
+ // turn something like //?/c:/ into c:\, and //?/UNC/host/share/ or
+ // //host/share into \\host\share\
  const uncDriveRegexp = /^\\\\\?\\([a-z]:)\\?$/i;
- const uncToDrive = (rootPath) => rootPath.replace(/\//g, '\\').replace(uncDriveRegexp, '$1\\');
