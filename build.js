@@ -8,11 +8,7 @@ await esbuild.build({
   format: "esm",
   outfile: "browser.js",
   alias: {
-    "node:buffer": "buffer",
-    "node:events": "events",
     "node:path": "path",
-    "node:stream": "stream",
-    "node:string_decoder": "string_decoder",
     "node:url": "url",
   },
 });
